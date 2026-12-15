@@ -89,6 +89,17 @@ label {
     display: none;
     font-size:larger;
 }
+
+#mustang_note {
+    display: none;
+    width: 80%;
+    margin: 1rem auto;
+    padding: 1rem;
+    background-color: #eef7ff;
+    border: 1px solid #c6dceb;
+    border-radius: 6px;
+}
+
 #pilot_sos {
     font-weight: bold;
     color: #2a2d45;

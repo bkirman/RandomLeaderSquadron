@@ -34,13 +34,24 @@
                 <option value="eagle_leader">Eagle Leader</option>
                 <option value="fulcrum_leader">Fulcrum Leader</option>
                 <option value="hornet_leader">Hornet Leader: CAO</option>
-                <option value="stuka_leader">Stuka Leader</option>
+                <option value="mustang_leader">Mustang Leader</option>
                 <option value="phantom_leader">Phantom Leader Deluxe</option>
+                <option value="stuka_leader">Stuka Leader</option>
                 <option value="zero_leader">Zero Leader</option>
             </select>
             <button id="selected_game">Next</button>
         </div>
-
+<div id="mustang_note">
+                <p>
+                <strong>Mustang Leader</strong> uses a different squadron selection mechanism than the other titles. You assign any valid aircraft to pilots after selection.
+                </p>
+                <p>So, random squadron selection is easy to do without this tool - just shuffle all the pilots, draw what you need, and then choose the aircraft you want based on the campaign. Swap in a "combo" aircraft if desired.</p>
+                <p>
+                    But... I quite like the random aircraft selection, so have implemented this here for other people doing "extreme" random squadron selection. You will get a random selection of pilots, with a random selection of aircraft.
+                </p>
+                <p><strong>However</strong> the tool will put pilots in aircraft that don't match their skills (e.g. AtA pilot in a bomber) and you should reassign your pilots between aircraft after using the tool. Unless you want "turbo extreme" mode, where the brass allocate pilots based on drawing straws.</p>
+                </p>
+            </div>
         <div id="expansions">
             <h2>Which Expansions?</h2>
             <p>Select all that you own. Campaign restrictions can be applied later.</p>
@@ -51,7 +62,7 @@
             <button id="selected_expansions">Next</button>
         </div>
         <div id="year">
-            <p><span id="year_pool"></span> pilots available.</p>
+            <p><span id="year_pool"></span> in pool.</p>
             <h2>Which Year?</h2>
             
             <p>The year of the campaign limits aircraft availability.</p>
@@ -60,7 +71,7 @@
             <button id="selected_year">Next</button>
         </div>
         <div id="length">
-             <p><span id="length_pool"></span> pilots available.</p>
+             <p><span id="length_pool"></span> in pool.</p>
             <h2>How Long?</h2>
            
             <p>The campaign length affects squadron size and special operation costs/gains.</p>
@@ -74,7 +85,7 @@
             <button id="selected_length">Next</button>
         </div>
         <div id="forces">
-            <p><span id="forces_pool"></span> pilots available.</p>
+            <p><span id="forces_pool"></span> in pool.</p>
             <h2>Which Forces?</h2>
             
             <p>Apply campaign restrictions or personal preferences.</p>
@@ -85,7 +96,7 @@
             
         </div>
         <div id="aircraft">
-            <p><span id="aircraft_pool"></span> pilots available.</p>
+            <p><span id="aircraft_pool"></span> in pool.</p>
             <h2>Which Aircraft?</h2>
             
             <p>Apply campaign restrictions or personal preferences.</p>
@@ -96,6 +107,7 @@
         </div>
         <div id="results">
             <h2><span id="squadron_name"></span></h2>
+            
             <table id="results_table">
                 <thead>
                     <tr>

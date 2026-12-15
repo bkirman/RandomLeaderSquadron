@@ -1,0 +1,736 @@
+{
+    "game_name":"Mustang Leader",
+    "random_squadron_so" : {"s":6, "m":12, "l":18},
+    "squadron_ranks":{
+        "s":{"Newbie":1, "Green":3, "Average":3, "Skilled":1, "Veteran":0, "Legendary":0},
+        "m":{"Newbie":1, "Green":3, "Average":4, "Skilled":1, "Veteran":1, "Legendary":0},
+        "l":{"Newbie":1, "Green":3, "Average":5, "Skilled":2, "Veteran":1, "Legendary":0}
+    },
+    "squadron_ranks_years":{
+        "1940":{
+        "s":{"Newbie":1, "Green":3, "Average":3, "Skilled":1, "Veteran":0, "Legendary":0},
+        "m":{"Newbie":1, "Green":3, "Average":4, "Skilled":1, "Veteran":1, "Legendary":0},
+        "l":{"Newbie":1, "Green":3, "Average":5, "Skilled":2, "Veteran":1, "Legendary":0}
+    },
+        "1941":{
+        "s":{"Newbie":1, "Green":3, "Average":3, "Skilled":1, "Veteran":0, "Legendary":0},
+        "m":{"Newbie":1, "Green":3, "Average":4, "Skilled":1, "Veteran":1, "Legendary":0},
+        "l":{"Newbie":1, "Green":3, "Average":5, "Skilled":2, "Veteran":1, "Legendary":0}
+    },
+        "1942":{
+        "s":{"Newbie":1, "Green":3, "Average":3, "Skilled":1, "Veteran":0, "Legendary":0},
+        "m":{"Newbie":1, "Green":3, "Average":4, "Skilled":1, "Veteran":1, "Legendary":0},
+        "l":{"Newbie":1, "Green":3, "Average":5, "Skilled":2, "Veteran":1, "Legendary":0}
+    },
+        "1943":{
+        "s":{"Newbie":1, "Green":3, "Average":3, "Skilled":1, "Veteran":0, "Legendary":0},
+        "m":{"Newbie":1, "Green":3, "Average":4, "Skilled":1, "Veteran":1, "Legendary":0},
+        "l":{"Newbie":1, "Green":3, "Average":5, "Skilled":2, "Veteran":1, "Legendary":0}
+    },
+        "1944":{
+        "s":{"Newbie":1, "Green":1, "Average":4, "Skilled":1, "Veteran":1, "Legendary":0},
+        "m":{"Newbie":1, "Green":1, "Average":5, "Skilled":2, "Veteran":1, "Legendary":0},
+        "l":{"Newbie":0, "Green":2, "Average":6, "Skilled":2, "Veteran":2, "Legendary":0}
+    },
+        "1945":{
+        "s":{"Newbie":1, "Green":1, "Average":4, "Skilled":1, "Veteran":1, "Legendary":0},
+        "m":{"Newbie":1, "Green":1, "Average":5, "Skilled":2, "Veteran":1, "Legendary":0},
+        "l":{"Newbie":0, "Green":2, "Average":6, "Skilled":2, "Veteran":2, "Legendary":0}
+    }
+    },
+    "sets" : [
+        {
+            "name": "Mustang Leader",
+            "aircraft": [
+                {
+                    "name":"P-38J Lightning",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-38L Lightning",
+                    "force":"USAAF",
+                    "year_start":1943,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-47C Thunderbolt",
+                    "force":"USAAF",
+                    "year_start":1943,
+                    "year_end":1944,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-47D Thunderbolt",
+                    "force":"USAAF",
+                    "year_start":1944,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-2, "m":-3, "l":-4},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-51B Mustang",
+                    "force":"USAAF",
+                    "year_start":1943,
+                    "year_end":1944,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-51D Mustang",
+                    "force":"USAAF",
+                    "year_start":1944,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"Spitfire Mk-V",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"B-26G Marauder",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5"]
+                },
+                {
+                    "name":"A-20 Havoc",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-2, "m":-3, "l":-4},
+                    "pilots" : ["#1","#2","#3","#4","#5"]
+                },
+                {
+                    "name":"B-24 Liberator",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1945,
+                    "generic":false,
+                    "so":{"s":-3, "m":-4, "l":-5},
+                    "pilots" : ["Our Hobby","Flak Bait","Lucky Lady","War Godess","Snow White","Missin' You"]
+                },
+                {
+                    "name":"B-17 Flying Fortress",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1945,
+                    "generic":false,
+                    "so":{"s":-3, "m":-4, "l":-5},
+                    "pilots" : ["Nine-O-Nine","Black Pearl","Piccadilly Lily","Milk Run","Cold Winter","Memphis Belle"]
+                }
+                
+            ],
+            "generic_pilots":["Grimmond","Konczal","Saunders","Smith","Hanmer","Verssen","Pretsch","Martinez","Mann","Ernst","Reece","Straub","Kirman (me! 🕶️)","Hathaway","Adams","Guendelsberger","Faber","Rigby","Poulter","Seegert","Zales","Garcia","Miller","Davis","Duyck","Laird","Rawlings","Dudas","Deruyter","Moore","Brindle","Reeves","Wiggins","Sullivan","Cooper","Pierre","Wilbanks","Robinson","Walker","Young"]
+        },
+        {
+            "name": "Pacific #1",
+            "aircraft": [
+               {
+                    "name":"P-39",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-40E",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"A-24",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5"]
+                },
+                {
+                    "name":"B-25J",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4"]
+                }
+
+            ],
+            "generic_pilots":["Wurtsmith","White","Scott","Allen","Wright","King","Morehead"]
+        },
+        {
+            "name": "Pacific #2",
+            "aircraft": [
+               {
+                    "name":"P-51D (Pacific)",
+                    "force":"USAAF",
+                    "year_start":1944,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-47N",
+                    "force":"USAAF",
+                    "year_start":1944,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-2, "m":-3, "l":-4},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"Beaufighter TF MK-X",
+                    "force":"RAAF",
+                    "year_start":1944,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6"]
+                },
+                {
+                    "name":"B-29",
+                    "force":"USAAF",
+                    "year_start":1944,
+                    "year_end":1945,
+                    "generic":false,
+                    "so":{"s":-4, "m":-5, "l":-6},
+                    "pilots" : ["Bockscar","Enola Gay","Shady Lady","Full House","Fifi"]
+                }
+
+            ],
+            "generic_pilots":["Fowler","Miles","Harmon"]
+        },
+        {
+            "name": "Eagle Squadron & Tuskegee Airmen",
+            "aircraft": [
+               {
+                    "name":"Hurricane I",
+                    "force":"RAF (Eagle Squadron)",
+                    "year_start":1940,
+                    "year_end":1942,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"Spitfire II",
+                    "force":"RAF (Eagle Squadron)",
+                    "year_start":1940,
+                    "year_end":1942,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-40 (Tuskegee)",
+                    "force":"USAAF",
+                    "year_start":1943,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6"]
+                },
+                {
+                    "name":"P-51D (Tuskegee)",
+                    "force":"USAAF",
+                    "year_start":1944,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                }
+
+            ],
+            "generic_pilots":["Keough","Tobin","Alexander","Gleed","Allen","Suggs","Bailey","Daniels","Weathers","Baugh","Archer","Edwards","Alsbrook","Adkins","Armstrong","Barnes","Ashby","Williams","Halbert","Ashley"]
+        },
+        {
+            "name": "North Africa",
+            "aircraft": [
+               {
+                    "name":"Hurricane",
+                    "force":"RAF",
+                    "year_start":1940,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"P-39 (North Africa)",
+                    "force":"USAAF",
+                    "year_start":1940,
+                    "year_end":1943,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5","#6","#7","#8","#9","#10","#11","#12"]
+                },
+                {
+                    "name":"B-25C",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1945,
+                    "generic":true,
+                    "so":{"s":-1, "m":-2, "l":-3},
+                    "pilots" : ["#1","#2","#3","#4"]
+                },
+                {
+                    "name":"A-36 Apache",
+                    "force":"USAAF",
+                    "year_start":1942,
+                    "year_end":1944,
+                    "generic":true,
+                    "so":{"s":0, "m":0, "l":0},
+                    "pilots" : ["#1","#2","#3","#4","#5"]
+                }
+
+            ],
+            "generic_pilots":["Ruiz","Kennedy","Lynch","Thomas","Griffith","Wallace","Ferguson"]
+        },
+        {
+            "name": "Aces",
+            "aircraft":[],
+            "aces_pilots": [
+                 {
+                    "name":"Anderson",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Beeson",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)",
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Bong",
+                    "so":{"s":-9, "m":-14, "l":-18},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning"
+                        ]
+                },
+                {
+                    "name":"Christensen",
+                    "so":{"s":-7, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Cragg",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning"
+                        ]
+                },
+                {
+                    "name":"Preddy",
+                    "so":{"s":-8, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)",
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Beckham",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Landers",
+                    "so":{"s":-8, "m":-13, "l":-17},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning",
+                        "P-40E",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Lanphier",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning",
+                        "P-39 (North Africa)","P-39"
+                        ]
+                },
+                {
+                    "name":"Lynch",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning",
+                        "P-39 (North Africa)","P-39"
+                        ]
+                },
+                {
+                    "name":"Aschenbrener",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning",
+                        "P-40E"
+                        ]
+                },
+                {
+                    "name":"Douglas",
+                    "so":{"s":-8, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Drew",
+                    "so":{"s":-7, "m":-10, "l":-13},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Eagleston",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Foy",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Gabreski",
+                    "so":{"s":-9, "m":-14, "l":-18},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Gentile",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)",
+                        "Spitfire Mk-V","Spitfire II"
+                        ]
+                },
+                {
+                    "name":"Beyer",
+                    "so":{"s":-7, "m":-10, "l":-14},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Hagerstom",
+                    "so":{"s":-7, "m":-10, "l":-14},
+                    "aircraft" : [
+                        "P-40E"
+                        ]
+                },
+                {
+                    "name":"Hofer",
+                    "so":{"s":-9, "m":-13, "l":-17},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Brown",
+                    "so":{"s":-6, "m":-9, "l":-12},
+                    "aircraft" : [
+                        "B-17 Flying Fortress"
+                        ]
+                },
+                {
+                    "name":"Tibbets",
+                    "so":{"s":-6, "m":-9, "l":-12},
+                    "aircraft" : [
+                        "B-29"
+                        ]
+                },
+                {
+                    "name":"Doolittle",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "B-25J","B-25C"
+                        ]
+                },
+                {
+                    "name":"Godfrey",
+                    "so":{"s":-9, "m":-14, "l":-18},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)",
+                        "Spitfire Mk-V","Spitfire II"
+                        ]
+                },
+                {
+                    "name":"Goodson",
+                    "so":{"s":-9, "m":-13, "l":-18},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)",
+                        "Spitfire Mk-V","Spitfire II",
+                        "Hurricane","Hurricane I"
+                        ]
+                },
+                {
+                    "name":"Green",
+                    "so":{"s":-7, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)",
+                        "P-40E"
+                        ]
+                },
+                {
+                    "name":"Ilfrey",
+                    "so":{"s":-8, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning"
+                        ]
+                },
+                {
+                    "name":"Johnson",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Kearby",
+                    "so":{"s":-9, "m":-14, "l":-19},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Kirby",
+                    "so":{"s":-7, "m":-10, "l":-14},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning"
+                        ]
+                },
+                {
+                    "name":"Littge",
+                    "so":{"s":-7, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Luksic",
+                    "so":{"s":-7, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Mahurin",
+                    "so":{"s":-9, "m":-14, "l":-18},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Macdonald",
+                    "so":{"s":-10, "m":-15, "l":-20},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning"
+                        ]
+                },
+                {
+                    "name":"McGuire",
+                    "so":{"s":-10, "m":-15, "l":-20},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning"
+                        ]
+                },
+                {
+                    "name":"Meyer",
+                    "so":{"s":-9, "m":-14, "l":-18},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Olds",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Rankin",
+                    "so":{"s":-8, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Robbins",
+                    "so":{"s":-9, "m":-14, "l":-18},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning",
+                        "P-39 (North Africa)","P-39"
+                        ]
+                },
+                {
+                    "name":"Schilling",
+                    "so":{"s":-11, "m":-17, "l":-22},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Schreiber",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N"
+                        ]
+                },
+                {
+                    "name":"Scott",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-40E"
+                        ]
+                },
+                {
+                    "name":"Shubin",
+                    "so":{"s":-8, "m":-11, "l":-15},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning"
+                        ]
+                },
+                {
+                    "name":"Skogstad",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Taylor",
+                    "so":{"s":-7, "m":-10, "l":-13},
+                    "aircraft" : [
+                        "P-40E"
+                        ]
+                },
+                {
+                    "name":"Thornell",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Tordoff",
+                    "so":{"s":-6, "m":-10, "l":-13},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Varnell",
+                    "so":{"s":-7, "m":-11, "l":-14},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Voll",
+                    "so":{"s":-9, "m":-13, "l":-17},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Wagner",
+                    "so":{"s":-7, "m":-10, "l":-14},
+                    "aircraft" : [
+                        "P-39 (North Africa)","P-39",
+                        "P-40E"
+                        ]
+                },
+                {
+                    "name":"Welch",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-38J Lightning","P-38L Lightning",
+                        "P-39 (North Africa)","P-39",
+                        "P-40E"
+                        ]
+                },
+                {
+                    "name":"Yeager",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                },
+                {
+                    "name":"Zemke",
+                    "so":{"s":-9, "m":-13, "l":-17},
+                    "aircraft" : [
+                        "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
+                        ]
+                }
+
+
+            ]
+                
+                
+            
+        }
+        
+]
+
+}

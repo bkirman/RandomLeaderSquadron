@@ -15,6 +15,7 @@ var selectedLength = "s";
 var selectedForces = [];
 var selectedAircraft = [];
 var aircraftPool = [];
+var genericPilotPool = [];
 var pilotPool = [];
 var acesPool = [];
 var acesCount = 0;
@@ -27,6 +28,8 @@ var selectAll = true;
 
 var acesByLength = {'s':1,'m':2,'l':3};
 
+// ****************************
+/** Connects UI controls to their event handlers. */
 function init() {
     document.querySelector('button#selected_game').addEventListener('click',gameSelected);
     document.querySelector('button#selected_expansions').addEventListener('click',expansionSelected);
@@ -41,22 +44,31 @@ function init() {
     document.querySelector('button#toggle_select_expansions').addEventListener('click',toggleSelect);
 }
 
-function gameSelected() {
+// ****************************
+/** Loads the selected game and opens expansion selection. */
+async function gameSelected() {
     const gameSelect = document.getElementById("game_select");
-    const selectedGame = gameSelect.value;
+    const gameButton = document.getElementById("selected_game");
+    const game = gameSelect.value;
     selectAll = true;
-    const main = document.querySelector('main');
+    gameSelect.disabled = true;
+    gameButton.disabled = true;
 
-    
-    fetch('data/'+selectedGame+'.json').then(response => response.json()).then(data => {
-        //console.log("Eagle Leader data loaded:", data);
+    try {
+        const response = await fetch('data/' + game + '.json');
+        if (!response.ok) {
+            throw new Error('Failed to load ' + game + '.json: ' + response.status);
+        }
+        const data = await response.json();
+
+        selectedGame = game;
         gameData = data;
 
         //populate expansion options
         const fieldset = document.querySelector('fieldset#expansion_options');
+        fieldset.innerHTML = "";
 
         data.sets.forEach(set => {
-            //console.log(set.name)
             const box = document.createElement('input');
             box.type = 'checkbox';
             box.name = set.name;
@@ -67,16 +79,22 @@ function gameSelected() {
             label.appendChild(box);
             label.appendChild(document.createTextNode(" "+set.name));
             fieldset.appendChild(label);
-        });      
-    }).catch(error => {
+        });
+
+        document.getElementById("mustang_note").style.display = selectedGame === "mustang_leader" ? "block" : "none";
+        document.getElementById("game").style.display = "none";
+        document.getElementById("info").style.display = "none";
+        document.getElementById("expansions").style.display = "block";
+    } catch (error) {
         console.error("Error loading data:", error);
-    });
-    
-    document.getElementById("game").style.display = "none";
-    document.getElementById("info").style.display = "none";
-    document.getElementById("expansions").style.display = "block";
+    } finally {
+        gameSelect.disabled = false;
+        gameButton.disabled = false;
+    }
 }
 
+// ****************************
+/** Builds pools from selected expansions and opens year selection. */
 function expansionSelected() {
     const checkboxes = document.querySelectorAll('fieldset#expansion_options input[type="checkbox"]');
     selectedExpansions = [];
@@ -89,10 +107,14 @@ function expansionSelected() {
 
     console.log("Selected expansions:", selectedExpansions);
     //for each selected expansion, put the aircraft data into the aircraft pool.
+    genericPilotPool = [];
     selectedExpansions.forEach(expansion => {
         console.log("Adding aircraft from expansion:", expansion);
         const set = gameData.sets.find(s => s.name === expansion);
         if (set) {
+            if (Array.isArray(set.generic_pilots)) {
+                genericPilotPool.push(...set.generic_pilots);
+            }
             set.aircraft.forEach(aircraft => {
                 //If aircraft with this name is already in the pool, append pilots to the list
                 const existingAircraft = aircraftPool.find(a => a.name === aircraft.name && a.force === aircraft.force && a.year_start === aircraft.year_start); //note year_start is because some aircraft have different year variants (e.g. P40 in CL)
@@ -139,6 +161,8 @@ function expansionSelected() {
 
 }
 
+// ****************************
+/** Filters aircraft by campaign year and opens length selection. */
 function yearSelected() {
     const yearSelect = document.getElementById("year_input");
     selectedYear = parseInt(yearSelect.value);
@@ -171,6 +195,8 @@ function yearSelected() {
     document.getElementById("length").style.display = "block";
 }
 
+// ****************************
+/** Applies campaign length and prepares force selection. */
 function lengthSelected() {
     const lengthSelect = document.getElementById("length_select");
     selectedLength = lengthSelect.value;
@@ -232,6 +258,8 @@ function lengthSelected() {
     document.getElementById("forces").style.display = "block";
 }
 
+// ****************************
+/** Filters aircraft by selected forces and opens aircraft selection. */
 function forcesSelected() {
     selectAll = true;
     const forceCheckboxes = document.querySelectorAll('fieldset#force_options input[type="checkbox"]');
@@ -290,6 +318,8 @@ function forcesSelected() {
     document.getElementById("aircraft").style.display = "block";
 }
 
+// ****************************
+/** Builds pilot pools and generates the squadron results. */
 function aircraftSelected() {
     const aircraftCheckboxes = document.querySelectorAll('fieldset#aircraft_options input[type="checkbox"]');
     selectedAircraft = [];
@@ -306,7 +336,7 @@ function aircraftSelected() {
         var aircraft = aircraftPool.find(a => a.name === boxName.split('$')[0] && a.force === boxName.split('$')[1]);
         if (aircraft) {
             aircraft.pilots.forEach(pilot => {
-                var pilotEntry = {pilot:pilot, aircraft:aircraft.name, force:aircraft.force, so:aircraft.so[selectedLength.charAt(0)]};
+                var pilotEntry = {pilot:pilot, aircraft:aircraft.name, force:aircraft.force, so:aircraft.so[selectedLength.charAt(0)], generic:aircraft.generic === true};
                 if(typeof pilotEntry.pilot == 'object') {//Aces, Elite pilots have different SO values than base aircraft.
                     pilotEntry.so = pilotEntry.pilot.so[selectedLength.charAt(0)];
                     pilotEntry.pilot = pilotEntry.pilot.name
@@ -317,7 +347,7 @@ function aircraftSelected() {
         aircraft = acesPool.find(a => a.name === boxName.split('$')[0] && a.force === boxName.split('$')[1]);
         if (aircraft) {
             aircraft.pilots.forEach(pilot => {
-                var pilotEntry = {pilot:pilot, aircraft:aircraft.name, force:aircraft.force, so:aircraft.so[selectedLength.charAt(0)]};
+                var pilotEntry = {pilot:pilot, aircraft:aircraft.name, force:aircraft.force, so:aircraft.so[selectedLength.charAt(0)], generic:aircraft.generic === true};
                 if(typeof pilotEntry.pilot == 'object') {//Aces, Elite pilots have different SO values than base aircraft.
                     pilotEntry.so = pilotEntry.pilot.so[selectedLength.charAt(0)];
                     pilotEntry.pilot = pilotEntry.pilot.name
@@ -348,54 +378,12 @@ function aircraftSelected() {
             //select a random pilot from the pilot pool
             const randomIndex = Math.floor(Math.random() * pilotPool.length);
             const pilotEntry = pilotPool[randomIndex];
-
-            const row = document.createElement('tr');
-            const rankCell = document.createElement('td');
-            rankCell.textContent = rankKey;
-            rankCell.className = rankKey.toLowerCase()+"_cell";
-            row.appendChild(rankCell);
-
-            const nameCell = document.createElement('td');
-            nameCell.textContent = pilotEntry.pilot;
-            nameCell.className = "pilot_name_cell";
-            row.appendChild(nameCell);
-
-            const aircraftCell = document.createElement('td');
-            aircraftCell.textContent = pilotEntry.aircraft;
-            aircraftCell.className = "aircraft_cell";
-            row.appendChild(aircraftCell);
-
-            const forceCell = document.createElement('td');
-            forceCell.textContent = pilotEntry.force;
-            forceCell.className = "force_cell";
-            row.appendChild(forceCell);
-
-            const soCell = document.createElement('td');
-            soCell.textContent = pilotEntry.so;
-            soCell.className = "so_cell";
-            row.appendChild(soCell);
-
-            //add a cell with a button to remove this pilot from the pool and regenerate the row
-            const actionCell = document.createElement('td');
-            actionCell.className = "action_cell";
-            const removeButton = document.createElement('span');
-            removeButton.textContent = "🎲";
-            removeButton.classList.add("reroll_button");
-            removeButton.addEventListener('click', () => {
-                if (pilotPool.length === 0) {
-                    alert("No more pilots available to select from!");
-                    return;
-                }
-                
-                //regenerate this row
-                regenerateRow(row, rankKey);
-            });
-            actionCell.appendChild(removeButton);
-            row.appendChild(actionCell);
+            const row = createResultRow(rankKey, pilotEntry, "pilots", [
+                {label: "🎲", pool: pilotPool, reroll: regenerateRow}
+            ]);
             pilotPool.splice(randomIndex, 1);
-        
 
-        resultsTableBody.appendChild(row);
+            resultsTableBody.appendChild(row);
     }}
     //add aces
     if(acesPilotPool.length>0){
@@ -403,67 +391,13 @@ function aircraftSelected() {
         //select a random pilot from the pilot pool
             const randomIndex = Math.floor(Math.random() * acesPilotPool.length);
             const pilotEntry = acesPilotPool[randomIndex];
-
-            const row = document.createElement('tr');
-            const rankCell = document.createElement('td');
-            rankCell.textContent = "Ace";
-            rankCell.className = "ace_cell";
-            row.appendChild(rankCell);
-
-            const nameCell = document.createElement('td');
-            nameCell.textContent = pilotEntry.pilot;
-            nameCell.className = "pilot_name_cell";
-            row.appendChild(nameCell);
-
-            const aircraftCell = document.createElement('td');
-            aircraftCell.textContent = pilotEntry.aircraft;
-            aircraftCell.className = "aircraft_cell";
-            row.appendChild(aircraftCell);
-
-            const forceCell = document.createElement('td');
-            forceCell.textContent = pilotEntry.force;
-            forceCell.className = "force_cell";
-            row.appendChild(forceCell);
-
-            const soCell = document.createElement('td');
-            soCell.textContent = pilotEntry.so;
-            soCell.className = "so_cell";
-            row.appendChild(soCell);
-
-            //add a cell with a button to remove this pilot from the pool and regenerate the row
-            const actionCell = document.createElement('td');
-            actionCell.className = "action_cell";
-            const removeButton = document.createElement('span');
-            removeButton.textContent = "♠️";
-            removeButton.classList.add("reroll_button");
-            removeButton.addEventListener('click', () => {
-                if (acesPilotPool.length === 0) {
-                    alert("No more pilots available to select from!");
-                    return;
-                }
-                
-                //regenerate this row
-                regenerateAceRow(row);
-            });
-            const removeAceButton = document.createElement('span');
-            removeAceButton.textContent = "🧢";
-            removeAceButton.classList.add("reroll_button");
-            removeAceButton.addEventListener('click', () => {
-                if (pilotPool.length === 0) {
-                    alert("No more pilots available to select from!");
-                    return;
-                }
-                
-                //regenerate this row
-                regenerateAverageRow(row);
-            });
-            actionCell.appendChild(removeButton);
-            actionCell.appendChild(removeAceButton);
-            row.appendChild(actionCell);
+            const row = createResultRow("Ace", pilotEntry, "aces", [
+                {label: "♠️", pool: acesPilotPool, reroll: regenerateAceRow},
+                {label: "🧢", pool: pilotPool, reroll: regenerateAverageRow}
+            ]);
             acesPilotPool.splice(randomIndex, 1);
-        
 
-        resultsTableBody.appendChild(row);
+            resultsTableBody.appendChild(row);
     }}
 
 
@@ -475,42 +409,97 @@ function aircraftSelected() {
     
 }
 
+// ****************************
+/** Builds a results row with its pilot, aircraft, and reroll controls. */
+function createResultRow(rank, pilotEntry, poolName, rerollActions) {
+    const displayEntry = getPilotDisplay(pilotEntry);
+    const row = document.createElement('tr');
+    row.pilotEntry = pilotEntry;
+    row.pilotPool = poolName;
+    row.genericPilot = displayEntry.genericPilot;
+
+    const cells = [
+        {text: rank, className: rank.toLowerCase() + "_cell"},
+        {text: displayEntry.pilot, className: "pilot_name_cell"},
+        {text: displayEntry.aircraft, className: "aircraft_cell"},
+        {text: pilotEntry.force, className: "force_cell"},
+        {text: pilotEntry.so, className: "so_cell"}
+    ];
+    cells.forEach(cell => {
+        const tableCell = document.createElement('td');
+        tableCell.textContent = cell.text;
+        tableCell.className = cell.className;
+        row.appendChild(tableCell);
+    });
+
+    const actionCell = document.createElement('td');
+    actionCell.className = "action_cell";
+    rerollActions.forEach(action => {
+        const button = document.createElement('span');
+        button.textContent = action.label;
+        button.classList.add("reroll_button");
+        button.addEventListener('click', () => {
+            if (action.pool.length === 0) {
+                alert("No more pilots available to select from!");
+                return;
+            }
+            action.reroll(row);
+        });
+        actionCell.appendChild(button);
+    });
+    row.appendChild(actionCell);
+
+    return row;
+}
+
+// ****************************
+/** Replaces a regular pilot using the available pilot pool. */
 function regenerateRow(row, rankKey) {
     //select a random pilot from the pilot pool
     const randomIndex = Math.floor(Math.random() * pilotPool.length);
     const pilotEntry = pilotPool[randomIndex];
+    pilotPool.splice(randomIndex, 1);
+    returnRowEntry(row);
+    const displayEntry = getPilotDisplay(pilotEntry);
 
     //update the row cells
-    row.cells[1].textContent = pilotEntry.pilot;
-    row.cells[2].textContent = pilotEntry.aircraft;
+    row.cells[1].textContent = displayEntry.pilot;
+    row.cells[2].textContent = displayEntry.aircraft;
     row.cells[3].textContent = pilotEntry.force;
     row.cells[4].textContent = pilotEntry.so;
-
-    //remove pilot from pool
-    pilotPool.splice(randomIndex, 1);
+    row.pilotEntry = pilotEntry;
+    row.pilotPool = "pilots";
+    row.genericPilot = displayEntry.genericPilot;
 
     generateTotalSO();
 }
+// ****************************
+/** Replaces an ace using the available ace pool. */
 function regenerateAceRow(row) {
     //select a random pilot from the pilot pool
     const randomIndex = Math.floor(Math.random() * acesPilotPool.length);
     const pilotEntry = acesPilotPool[randomIndex];
+    acesPilotPool.splice(randomIndex, 1);
+    returnRowEntry(row);
+    const displayEntry = getPilotDisplay(pilotEntry);
 
     //update the row cells
     row.cells[0].textContent = "Ace";
     row.cells[0].className = "ace_cell";
     
-    row.cells[1].textContent = pilotEntry.pilot;
-    row.cells[2].textContent = pilotEntry.aircraft;
+    row.cells[1].textContent = displayEntry.pilot;
+    row.cells[2].textContent = displayEntry.aircraft;
     row.cells[3].textContent = pilotEntry.force;
     row.cells[4].textContent = pilotEntry.so;
-
-    //remove pilot from pool
-    acesPilotPool.splice(randomIndex, 1);
+    row.pilotEntry = pilotEntry;
+    row.pilotPool = "aces";
+    row.genericPilot = displayEntry.genericPilot;
 
     generateTotalSO();
 }
 
+// ****************************
+/** Replaces an ace with a regular pilot. */
 function regenerateAverageRow(row) {
     //horrible hacky function to remove an ace and replace with average pilot
     row.cells[0].textContent = "Average";
@@ -520,6 +509,32 @@ function regenerateAverageRow(row) {
     regenerateRow(row);
 }
 
+// ****************************
+/** Formats pilot and aircraft labels, assigning generic names when needed. */
+function getPilotDisplay(pilotEntry) {
+    if (!pilotEntry.generic || genericPilotPool.length === 0) {
+        return {pilot: pilotEntry.pilot, aircraft: pilotEntry.aircraft, genericPilot: null};
+    }
+    //Handle Mustang Leader generic pilots. If the pilot is generic (i.e. just the aircraft ID), select a random generic pilot from the pool and remove it from the pool.
+    const randomIndex = Math.floor(Math.random() * genericPilotPool.length);
+    const genericPilot = genericPilotPool.splice(randomIndex, 1)[0];
+    return {pilot: genericPilot, aircraft: pilotEntry.aircraft + " (" + pilotEntry.pilot + ")", genericPilot: genericPilot};
+}
+
+// ****************************
+/** Returns a row's pilot and generic name to their pools. */
+function returnRowEntry(row) {
+    if (row.pilotEntry) {
+        const pool = row.pilotPool === "aces" ? acesPilotPool : pilotPool;
+        pool.push(row.pilotEntry);
+    }
+    if (row.genericPilot) {
+        genericPilotPool.push(row.genericPilot);
+    }
+}
+
+// ****************************
+/** Recalculates total squadron special-operation points. */
 function generateTotalSO() {
     let totalSO = 0;
     const resultsTableBody = document.querySelector('table#results_table tbody');
@@ -539,6 +554,8 @@ function generateTotalSO() {
     }
 }
 
+// ****************************
+/** Resets generator state and returns to game selection. */
 function restart() {
     //reset all variables and UI
     selectedGame = "";
@@ -549,6 +566,7 @@ function restart() {
     selectedForces = [];
     selectedAircraft = [];
     aircraftPool = [];
+    genericPilotPool = [];
     pilotPool = [];
     acesPool = [];
     acesPilotPool = [];
@@ -566,6 +584,7 @@ function restart() {
     document.getElementById("error").style.display = "none";
     document.getElementById("game").style.display = "block";
     document.getElementById("info").style.display = "block";
+    document.getElementById("mustang_note").style.display = "none";
 
     //clear all fieldsets
     document.querySelector('fieldset#expansion_options').innerHTML = "";
@@ -576,6 +595,8 @@ function restart() {
     document.querySelector('table#results_table tbody').innerHTML = "";
 }
 
+// ****************************
+/** Loads and returns a random squadron adjective. */
 function randomAdjective() {
         return fetch('data/adjectives.json')
             .then(response => {
@@ -594,6 +615,8 @@ function randomAdjective() {
             });
 }
 
+// ****************************
+/** Loads and returns a random squadron animal. */
 function randomAnimal() {
     return fetch('data/animals.json')
         .then(response => {
@@ -614,10 +637,14 @@ function randomAnimal() {
         });
 }
 
+// ****************************
+/** Combines random words into a squadron name. */
 async function generateRandomSquadronName() {
     randomSquadronName = "The "+ await randomAdjective() + " " + await randomAnimal();
 }
 
+// ****************************
+/** Toggles all checkbox selections. */
 function toggleSelect() {
     selectAll = !selectAll;
     document.querySelectorAll('input[type=checkbox]').forEach(el => el.checked = selectAll);
