@@ -16,6 +16,8 @@ Built on:
 - Vanilla JS, HTML and CSS
 - Uses the Orbitron font (OFL)
 
+You don't need to download this unless you want a local copy, or want to edit it. You can [use the randomiser now on my website](https://ben.kirman.org/stuff/airleader/).
+
 ## Potential future features (not immediately planned)
 - Support for more Leader games (even non-Air leader, where it makes sense)
 - Printable squadron sheets (but that requires data on promotion)
