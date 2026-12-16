@@ -722,6 +722,15 @@
                         "P-47C Thunderbolt","P-47D Thunderbolt","P-47N",
                         "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)"
                         ]
+                },
+                {
+                    "name":"Blakeslee",
+                    "so":{"s":-8, "m":-12, "l":-16},
+                    "aircraft" : [
+                        "P-40E",
+                        "P-51D Mustang","P-51B Mustang","P-51D Mustang (Pacific)",
+                        "Spitfire Mk-V","Spitfire II"
+                        ]
                 }
 
 

@@ -20,6 +20,7 @@ var pilotPool = [];
 var acesPool = [];
 var acesCount = 0;
 var acesPilotPool = [];
+var acesPilotsPool = [];
 var ranks = {};
 var rulesSOs = 0
 var squadronSize = 0;
@@ -139,6 +140,9 @@ function expansionSelected() {
                     }
                 });
             }
+            if (Object.hasOwn(set,"aces_pilots")) { //Handle special ace pilots, i.e. from Mustang Leader
+                acesPilotsPool.push(...set.aces_pilots);
+            }
         }});
 
     squadronSize = Object.values(gameData.squadron_ranks['s']).reduce((a, b) => a + b, 0);
@@ -242,7 +246,7 @@ function lengthSelected() {
         label.htmlFor = force;
         
         label.appendChild(box);
-        label.appendChild(document.createTextNode(" "+force + " ("+aircraftPool.filter(a => a.force === force).reduce((acc, aircraft) => acc + aircraft.pilots.length, 0)+" pilots)"));
+        label.appendChild(document.createTextNode(" "+force + " ("+aircraftPool.filter(a => a.force === force).reduce((acc, aircraft) => acc + aircraft.pilots.length, 0)+" aircraft)"));
         fieldset.appendChild(label);
     });
     var currentPoolSize = aircraftPool.reduce((acc, aircraft) => acc + aircraft.pilots.length, 0);
@@ -302,7 +306,7 @@ function forcesSelected() {
         label.htmlFor = aircraft.name + "$"+aircraft.force;
         
         label.appendChild(box);
-        label.appendChild(document.createTextNode(" "+aircraft.name+" ("+aircraft.force+", "+aircraft.pilots.length+" pilot"+ (aircraft.pilots.length>1?"s":"") +")"));
+        label.appendChild(document.createTextNode(" "+aircraft.name+" ("+aircraft.force+", "+aircraft.pilots.length+" aircraft)"));
         fieldset.appendChild(label);
     });
 
@@ -331,6 +335,7 @@ function aircraftSelected() {
     console.log("Selected aircraft:", selectedAircraft);
 
     pilotPool = [];
+    acesPilotPool = [];
     selectedAircraft.forEach(boxName => {
 
         var aircraft = aircraftPool.find(a => a.name === boxName.split('$')[0] && a.force === boxName.split('$')[1]);
@@ -355,6 +360,7 @@ function aircraftSelected() {
                 acesPilotPool.push(pilotEntry);
             });
         }
+
     });
     console.log("Compiled pilot pool:", pilotPool);
     console.log("Compiled ace pilot pool:", acesPilotPool);
@@ -365,40 +371,42 @@ function aircraftSelected() {
         return;
     }
 
-    //If there are ace pilots, adjust ranks
-    if (acesByLength[selectedLength.charAt(0)]<=acesPilotPool.length) {
-        ranks['Average'] = ranks['Average'] - acesByLength[selectedLength.charAt(0)];
+    // Reserve ace slots before drawing regular pilots from the shared pool.
+    const aceCount = acesByLength[selectedLength.charAt(0)];
+    const selectedAces = [];
+    if (acesPilotPool.length >= aceCount) {
+        for (let i = 0; i < aceCount; i++) {
+            const randomIndex = Math.floor(Math.random() * acesPilotPool.length);
+            selectedAces.push(createAceResult(acesPilotPool.splice(randomIndex, 1)[0]));
+        }
+    } else {
+        for (let i = 0; i < aceCount; i++) {
+            const ace = selectRandomAcePilot();
+            if (!ace) break;
+            selectedAces.push(ace);
+        }
     }
+    const resultRanks = {...ranks, Average: ranks.Average - selectedAces.length};
 
     //add a table row in results_table for each entry in data.squadron_ranks
     const resultsTableBody = document.querySelector('table#results_table tbody');
     resultsTableBody.innerHTML = ""; //clear existing rows
-    for(let rankKey in ranks) {
-        for(var i=0; i<ranks[rankKey]; i++) {
+    for(let rankKey in resultRanks) {
+        for(var i=0; i<resultRanks[rankKey]; i++) {
             //select a random pilot from the pilot pool
             const randomIndex = Math.floor(Math.random() * pilotPool.length);
             const pilotEntry = pilotPool[randomIndex];
-            const row = createResultRow(rankKey, pilotEntry, "pilots", [
-                {label: "🎲", pool: pilotPool, reroll: regenerateRow}
-            ]);
+            const rerollActions = [{label: "🎲", tooltip: "Reroll", pool: pilotPool, reroll: regenerateRow}];
+            const row = createResultRow(rankKey, createPilotResult(pilotEntry), rerollActions);
             pilotPool.splice(randomIndex, 1);
 
             resultsTableBody.appendChild(row);
     }}
     //add aces
-    if(acesPilotPool.length>0){
-    for(let i = 0; i<acesByLength[selectedLength.charAt(0)];i++){
-        //select a random pilot from the pilot pool
-            const randomIndex = Math.floor(Math.random() * acesPilotPool.length);
-            const pilotEntry = acesPilotPool[randomIndex];
-            const row = createResultRow("Ace", pilotEntry, "aces", [
-                {label: "♠️", pool: acesPilotPool, reroll: regenerateAceRow},
-                {label: "🧢", pool: pilotPool, reroll: regenerateAverageRow}
-            ]);
-            acesPilotPool.splice(randomIndex, 1);
-
-            resultsTableBody.appendChild(row);
-    }}
+    selectedAces.forEach(result => {
+        const row = createResultRow("Ace", result, getAceRerollActions(result.type));
+        resultsTableBody.appendChild(row);
+    });
 
 
     generateTotalSO();
@@ -410,20 +418,74 @@ function aircraftSelected() {
 }
 
 // ****************************
+/** Creates a regular pilot result and keeps any ace reroll option. */
+function createPilotResult(pilotEntry, aceReroll = null) {
+    return {type: "pilot", pilotEntry, genericPilot: null, aceReroll};
+}
+
+/** Creates a result for an ace aircraft. */
+function createAceResult(pilotEntry) {
+    return {type: "aircraftAce", pilotEntry, genericPilot: null};
+}
+
+/** Creates a result for a special ace and its reserved aircraft slot. */
+function createSpecialAceResult(pilotEntry) {
+    return {type: "specialAce", pilotEntry, genericPilot: null};
+}
+
+/** Gets the ace reroll details for an ace or an ace-derived pilot result. */
+function getAceRerollContext(result) {
+    if (result.type === "pilot") return result.aceReroll;
+    return {
+        type: result.type,
+        excluded: {pilot: result.pilotEntry.pilot, aircraft: result.pilotEntry.aircraft}
+    };
+}
+
+/** Selects the available pool for the chosen ace type. */
+function getAcePool(type) {
+    return type === "specialAce" ? acesPilotsPool : acesPilotPool;
+}
+
+/** Builds ace and average-pilot reroll actions. */
+function getAceRerollActions(type, averageReroll = regenerateAverageRow) {
+    return [
+        {label: "♠️", tooltip: "Reroll an Ace", pool: getAcePool(type), reroll: regenerateAceRow},
+        {label: "🧢", tooltip: "Reroll an Average pilot", pool: pilotPool, reroll: averageReroll}
+    ];
+}
+
+/** Replaces a row's reroll controls with the supplied actions. */
+function setRerollActions(row, actions) {
+    const actionCell = row.cells[5];
+    actionCell.innerHTML = "";
+    actions.forEach(action => {
+        const button = document.createElement('span');
+        button.textContent = action.label;
+        button.classList.add("reroll_button");
+        button.title = action.tooltip;
+        button.setAttribute("aria-label", action.tooltip);
+        button.addEventListener('click', () => {
+            if (action.pool.length === 0) {
+                alert("No more pilots available to select from!");
+                return;
+            }
+            action.reroll(row);
+        });
+        actionCell.appendChild(button);
+    });
+}
+
 /** Builds a results row with its pilot, aircraft, and reroll controls. */
-function createResultRow(rank, pilotEntry, poolName, rerollActions) {
-    const displayEntry = getPilotDisplay(pilotEntry);
+function createResultRow(rank, result, rerollActions) {
     const row = document.createElement('tr');
-    row.pilotEntry = pilotEntry;
-    row.pilotPool = poolName;
-    row.genericPilot = displayEntry.genericPilot;
 
     const cells = [
         {text: rank, className: rank.toLowerCase() + "_cell"},
-        {text: displayEntry.pilot, className: "pilot_name_cell"},
-        {text: displayEntry.aircraft, className: "aircraft_cell"},
-        {text: pilotEntry.force, className: "force_cell"},
-        {text: pilotEntry.so, className: "so_cell"}
+        {text: "", className: "pilot_name_cell"},
+        {text: "", className: "aircraft_cell"},
+        {text: "", className: "force_cell"},
+        {text: "", className: "so_cell"}
     ];
     cells.forEach(cell => {
         const tableCell = document.createElement('td');
@@ -434,66 +496,112 @@ function createResultRow(rank, pilotEntry, poolName, rerollActions) {
 
     const actionCell = document.createElement('td');
     actionCell.className = "action_cell";
-    rerollActions.forEach(action => {
-        const button = document.createElement('span');
-        button.textContent = action.label;
-        button.classList.add("reroll_button");
-        button.addEventListener('click', () => {
-            if (action.pool.length === 0) {
-                alert("No more pilots available to select from!");
-                return;
-            }
-            action.reroll(row);
-        });
-        actionCell.appendChild(button);
-    });
     row.appendChild(actionCell);
 
+    setRowResult(row, result);
+    setRerollActions(row, rerollActions);
     return row;
+}
+
+/** Displays a result and stores its state on the table row. */
+function setRowResult(row, result) {
+    const displayEntry = getPilotDisplay(result);
+    result.genericPilot = displayEntry.genericPilot;
+    row.result = result;
+    row.cells[1].textContent = displayEntry.pilot;
+    row.cells[2].textContent = displayEntry.aircraft;
+    row.cells[3].textContent = result.pilotEntry.force;
+    row.cells[4].textContent = result.pilotEntry.so;
 }
 
 // ****************************
 /** Replaces a regular pilot using the available pilot pool. */
-function regenerateRow(row, rankKey) {
+function regenerateRow(row, aceReroll = row.result.type === "pilot" ? row.result.aceReroll : null) {
     //select a random pilot from the pilot pool
     const randomIndex = Math.floor(Math.random() * pilotPool.length);
     const pilotEntry = pilotPool[randomIndex];
     pilotPool.splice(randomIndex, 1);
-    returnRowEntry(row);
-    const displayEntry = getPilotDisplay(pilotEntry);
-
-    //update the row cells
-    row.cells[1].textContent = displayEntry.pilot;
-    row.cells[2].textContent = displayEntry.aircraft;
-    row.cells[3].textContent = pilotEntry.force;
-    row.cells[4].textContent = pilotEntry.so;
-    row.pilotEntry = pilotEntry;
-    row.pilotPool = "pilots";
-    row.genericPilot = displayEntry.genericPilot;
+    returnRowEntry(row.result);
+    setRowResult(row, createPilotResult(pilotEntry, aceReroll));
 
     generateTotalSO();
 }
 // ****************************
+/** Selects an eligible ace and reserves one available aircraft slot for them. */
+function selectRandomAcePilot(excludedEntry) {
+    if (pilotPool.length === 0 || acesPilotsPool.length === 0) return null;
+
+    const combinations = [];
+    acesPilotsPool.forEach((ace, aceIndex) => {
+        if (excludedEntry && ace.name === excludedEntry.pilot) return;
+        if (!Array.isArray(ace.aircraft)) return;
+
+        pilotPool.forEach(aircraftSlot => {
+            if (excludedEntry && aircraftSlot.aircraft === excludedEntry.aircraft) return;
+            if (!ace.aircraft.includes(aircraftSlot.aircraft)) return;
+            combinations.push({ace, aceIndex, aircraftSlot});
+        });
+    });
+
+    if (combinations.length === 0) return null;
+
+    const combinationIndex = Math.floor(Math.random() * combinations.length);
+    const combination = combinations[combinationIndex];
+    acesPilotsPool.splice(combination.aceIndex, 1);
+    pilotPool.splice(pilotPool.indexOf(combination.aircraftSlot), 1);
+
+    return createSpecialAceResult({
+        pilot: combination.ace.name,
+        aircraft: combination.aircraftSlot.aircraft,
+        aircraftId: combination.aircraftSlot.pilot,
+        aircraftSlot: combination.aircraftSlot,
+        force: combination.aircraftSlot.force,
+        so: combination.ace.so[selectedLength.charAt(0)],
+        generic: false,
+        aceEntry: combination.ace
+    });
+}
+
+// ****************************
 /** Replaces an ace using the available ace pool. */
 function regenerateAceRow(row) {
-    //select a random pilot from the pilot pool
-    const randomIndex = Math.floor(Math.random() * acesPilotPool.length);
-    const pilotEntry = acesPilotPool[randomIndex];
-    acesPilotPool.splice(randomIndex, 1);
-    returnRowEntry(row);
-    const displayEntry = getPilotDisplay(pilotEntry);
+    const aceReroll = getAceRerollContext(row.result);
+    if (!aceReroll) {
+        alert("This result cannot be rerolled as an ace.");
+        return;
+    }
+    let result;
+    if (aceReroll.type === "specialAce") {
+        result = selectRandomAcePilot(aceReroll.excluded);
+        if (!result) {
+            alert("No other valid ace aircraft combinations available!");
+            return;
+        }
+    } else {
+        if (acesPilotPool.length === 0) {
+            alert("No more pilots available to select from!");
+            return;
+        }
+        const excludedName = aceReroll.excluded.pilot;
+        const candidates = acesPilotPool
+            .map((ace, poolIndex) => ({ace, poolIndex}))
+            .filter(({ace}) => ace.pilot !== excludedName);
+        const candidate = candidates.length > 0
+            ? candidates[Math.floor(Math.random() * candidates.length)]
+            : acesPilotPool.map((ace, poolIndex) => ({ace, poolIndex}))[Math.floor(Math.random() * acesPilotPool.length)];
+        if (!candidate) {
+            alert("No more pilots available to select from!");
+            return;
+        }
+        result = createAceResult(candidate.ace);
+        acesPilotPool.splice(candidate.poolIndex, 1);
+    }
 
-    //update the row cells
+    returnRowEntry(row.result);
     row.cells[0].textContent = "Ace";
     row.cells[0].className = "ace_cell";
-    
-    row.cells[1].textContent = displayEntry.pilot;
-    row.cells[2].textContent = displayEntry.aircraft;
-    row.cells[3].textContent = pilotEntry.force;
-    row.cells[4].textContent = pilotEntry.so;
-    row.pilotEntry = pilotEntry;
-    row.pilotPool = "aces";
-    row.genericPilot = displayEntry.genericPilot;
+    setRowResult(row, result);
+    setAceActions(row);
 
     generateTotalSO();
 }
@@ -501,17 +609,47 @@ function regenerateAceRow(row) {
 // ****************************
 /** Replaces an ace with a regular pilot. */
 function regenerateAverageRow(row) {
-    //horrible hacky function to remove an ace and replace with average pilot
+    const aceReroll = getAceRerollContext(row.result);
+    if (!aceReroll) throw new Error("Cannot replace a result with an average pilot without ace context.");
     row.cells[0].textContent = "Average";
     row.cells[0].className = "average_cell";
-    
-    //row.cells[5].appendChild(removeButton);
-    regenerateRow(row);
+
+    regenerateRow(row, aceReroll);
+    setAverageActions(row);
+}
+
+// ****************************
+/** Builds the actions for a row that is currently an Ace. */
+function setAceActions(row) {
+    const aceReroll = getAceRerollContext(row.result);
+    if (!aceReroll) throw new Error("Cannot build ace actions for a regular pilot.");
+    setRerollActions(row, getAceRerollActions(aceReroll.type));
+}
+
+// ****************************
+/** Builds the actions for a row that is currently Average. */
+function setAverageActions(row) {
+    if (row.result.type !== "pilot") throw new Error("Average actions require a regular pilot result.");
+    if (row.result.aceReroll) {
+        setRerollActions(row, getAceRerollActions(row.result.aceReroll.type, regenerateRow));
+    } else {
+        setRerollActions(row, [
+            {label: "🎲", tooltip: "Reroll", pool: pilotPool, reroll: regenerateRow}
+        ]);
+    }
 }
 
 // ****************************
 /** Formats pilot and aircraft labels, assigning generic names when needed. */
-function getPilotDisplay(pilotEntry) {
+function getPilotDisplay(result) {
+    const pilotEntry = result.pilotEntry;
+    if (result.type === "specialAce") {
+        return {
+            pilot: pilotEntry.pilot,
+            aircraft: pilotEntry.aircraft + " (" + pilotEntry.aircraftId + ")",
+            genericPilot: null
+        };
+    }
     if (!pilotEntry.generic || genericPilotPool.length === 0) {
         return {pilot: pilotEntry.pilot, aircraft: pilotEntry.aircraft, genericPilot: null};
     }
@@ -523,13 +661,23 @@ function getPilotDisplay(pilotEntry) {
 
 // ****************************
 /** Returns a row's pilot and generic name to their pools. */
-function returnRowEntry(row) {
-    if (row.pilotEntry) {
-        const pool = row.pilotPool === "aces" ? acesPilotPool : pilotPool;
-        pool.push(row.pilotEntry);
+function returnRowEntry(result) {
+    switch (result.type) {
+        case "pilot":
+            pilotPool.push(result.pilotEntry);
+            break;
+        case "aircraftAce":
+            acesPilotPool.push(result.pilotEntry);
+            break;
+        case "specialAce":
+            acesPilotsPool.push(result.pilotEntry.aceEntry);
+            pilotPool.push(result.pilotEntry.aircraftSlot);
+            break;
+        default:
+            throw new Error("Unknown result type: " + result.type);
     }
-    if (row.genericPilot) {
-        genericPilotPool.push(row.genericPilot);
+    if (result.genericPilot) {
+        genericPilotPool.push(result.genericPilot);
     }
 }
 
@@ -569,6 +717,7 @@ function restart() {
     genericPilotPool = [];
     pilotPool = [];
     acesPool = [];
+    acesPilotsPool = [];
     acesPilotPool = [];
     ranks = {};
     rulesSOs = 0;
@@ -596,51 +745,27 @@ function restart() {
 }
 
 // ****************************
-/** Loads and returns a random squadron adjective. */
-function randomAdjective() {
-        return fetch('data/adjectives.json')
-            .then(response => {
-                if (!response.ok) throw new Error('Failed to load adjectives.json');
-                return response.json();
-            })
-            .then(list => {
-                if (!Array.isArray(list) || list.length === 0) return '';
-                var out = list[Math.floor(Math.random() * list.length)]
-                out = out.charAt(0).toUpperCase() + out.slice(1);
-                return out;
-            })
-            .catch(err => {
-                console.error('Error loading adjectives:', err);
-                return '';
-            });
-}
-
-// ****************************
-/** Loads and returns a random squadron animal. */
-function randomAnimal() {
-    return fetch('data/animals.json')
-        .then(response => {
-            if (!response.ok) throw new Error('Failed to load animals.json');
-            return response.json();
-        })
-        .then(data => {
-            if (Array.isArray(data) && data.length > 0) {
-                var out = data[Math.floor(Math.random() * data.length)]
-                out = out.charAt(0).toUpperCase() + out.slice(1);
-                return out;
-            }
-            return '';
-        })
-        .catch(err => {
-            console.error('Error loading animals:', err);
-            return '';
-        });
-}
-
-// ****************************
-/** Combines random words into a squadron name. */
+/** Loads a random adjective and animal to name the squadron. */
 async function generateRandomSquadronName() {
-    randomSquadronName = "The "+ await randomAdjective() + " " + await randomAnimal();
+    const loadRandomWord = async filename => {
+        try {
+            const response = await fetch(`data/${filename}.json`);
+            if (!response.ok) throw new Error(`Failed to load ${filename}.json: ${response.status}`);
+            const words = await response.json();
+            if (!Array.isArray(words) || words.length === 0) return "";
+            const word = words[Math.floor(Math.random() * words.length)];
+            return word.charAt(0).toUpperCase() + word.slice(1);
+        } catch (error) {
+            console.error(`Error loading ${filename}:`, error);
+            return "";
+        }
+    };
+
+    const [adjective, animal] = await Promise.all([
+        loadRandomWord("adjectives"),
+        loadRandomWord("animals")
+    ]);
+    randomSquadronName = `The ${adjective} ${animal}`;
 }
 
 // ****************************
