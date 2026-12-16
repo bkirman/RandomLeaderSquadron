@@ -186,7 +186,7 @@
                 }
 
             ],
-            "generic_pilots":["Wurtsmith","White","Scott","Allen","Wright","King","Morehead"]
+            "generic_pilots":["Wurtsmith","White","Scott (Luther)","Allen (Clarence)","Wright","King","Morehead"]
         },
         {
             "name": "Pacific #2",
@@ -272,7 +272,7 @@
                 }
 
             ],
-            "generic_pilots":["Keough","Tobin","Alexander","Gleed","Allen","Suggs","Bailey","Daniels","Weathers","Baugh","Archer","Edwards","Alsbrook","Adkins","Armstrong","Barnes","Ashby","Williams","Halbert","Ashley"]
+            "generic_pilots":["Keough","Tobin","Alexander","Gleed","Allen (Harvey)","Suggs","Bailey","Daniels","Weathers","Baugh","Archer","Edwards","Alsbrook","Adkins","Armstrong","Barnes","Ashby","Williams","Halbert","Ashley"]
         },
         {
             "name": "North Africa",
@@ -315,7 +315,7 @@
                 }
 
             ],
-            "generic_pilots":["Ruiz","Kennedy","Lynch","Thomas","Griffith","Wallace","Ferguson"]
+            "generic_pilots":["Ruiz","Kennedy","Lynch (Simon)","Thomas","Griffith","Wallace","Ferguson"]
         },
         {
             "name": "Aces",
@@ -390,7 +390,7 @@
                         ]
                 },
                 {
-                    "name":"Lynch",
+                    "name":"Lynch (Thomas)",
                     "so":{"s":-8, "m":-12, "l":-16},
                     "aircraft" : [
                         "P-38J Lightning","P-38L Lightning",
@@ -633,7 +633,7 @@
                         ]
                 },
                 {
-                    "name":"Scott",
+                    "name":"Scott (Robert)",
                     "so":{"s":-8, "m":-12, "l":-16},
                     "aircraft" : [
                         "P-40E"
